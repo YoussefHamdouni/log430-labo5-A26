@@ -125,9 +125,9 @@ def delete_order(order_id: int):
             #check_in_items_to_stock(session, order_items)
             session.commit()
 
-            # Redis
-            #update_stock_redis(order_items, '+')
-            #delete_order_from_redis(order_id)
+            # Redis : retirer aussi la commande du modèle de lecture, sinon GET /orders/{id} la renvoie encore
+            # (le stock n'est pas remis ici : c'est la compensation de la saga qui le fait avec PUT /stocks "+")
+            delete_order_from_redis(order_id)
             return 1  
         else:
             return 0  
